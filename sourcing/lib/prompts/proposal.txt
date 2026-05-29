@@ -1,0 +1,13 @@
+Based on the following task analysis:
+{analysis_json}
+
+Formulate a solution in the language of the user who asked the question (Language: {original_lang}). 
+The solution should be formatted as a professional commercial proposal.
+Follow the structure:
+1. Acknowledge understanding of the task (based on the 'task' field).
+2. Propose a solution: describe how we can implement it. 
+3. Mention that if standard tools are insufficient, we are ready to develop a custom software solution (programming).
+4. Call to action.
+
+Tone: professional, friendly, expert.
+Language of the proposal MUST be: {original_lang}

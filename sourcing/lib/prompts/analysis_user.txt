@@ -1,0 +1,24 @@
+Read the text and extract maximum information about the user request. The response must be strictly in JSON without explanations or markdown.
+Translate all extracted information (subject and task) into English, regardless of the original language.
+
+Determine:
+1. The main subject and user's need (in English).
+2. Is it a problem, a task to do, or just a question.
+3. Has a no-coding solution using existing tools been found.
+4. Mention the need for programming, waiting for a solution from an internal/external team, or lack of solution.
+5. Extract the user's task in maximum detail: what exactly the user wants to do, automate, receive, process, or configure (in English).
+
+Use only data from the text. Do not add anything from outside.
+
+Response format:
+{
+  "subject": "Short subject of the request (in English)",
+  "task": "Detailed description of what the user wants to do (in English)",
+  "class": "not a task | task | problem",
+  "no-coding solution found": true,
+  "coding solution": "internal | external | no solution",
+  "original_language": "Detected language of the original text (e.g., Russian, English, French)"
+}
+
+CONTENT:
+{text}

@@ -1,0 +1,36 @@
+# Environments
+.env
+.env.*
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Node / JS
+node_modules/
+dist/
+build/
+.yarn/
+
+# Rust
+target/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+test-ledger/
+chrome_profile/
+*.log
+venv/
+.env
+*.pyc
+__pycache__/
+.DS_Store

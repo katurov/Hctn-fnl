@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Escrow Transaction</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://media.base44.com/images/public/6a194df463d31dca6a1ad6b7/56511d091_logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="https://media.base44.com/images/public/6a194df463d31dca6a1ad6b7/56511d091_logo.png" alt="Logo">
+                <span>GuardiaPay</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Block 1: Hero Section -->
+        <section class="hero">
+            <h1>What you need costs just <span id="amount-usd" class="amount">$--</span></h1>
+        </section>
+
+        <!-- Block 2: Context Contextualization -->
+        <section>
+            <h2>We see your task</h2>
+            <div class="content-block">
+                <div id="task-description" class="system-log">Loading task details...</div>
+            </div>
+        </section>
+
+        <!-- Block 3: Expertise -->
+        <section>
+            <h2>We have experience solving such tasks</h2>
+            <div class="content-block">
+                <div id="solution-description" class="expertise-text">Loading expertise information...</div>
+            </div>
+        </section>
+
+        <!-- Block 4: Value Proposition -->
+        <section>
+            <h2>Transaction Security & Code Audit</h2>
+            <div class="steps">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h3>Deposit</h3>
+                        <p>Funds are deposited into a secure, non-custodial escrow account. The contractor sees the secured funds and begins working immediately.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h3>Technical Audit</h3>
+                        <p>Our team performs a rigorous technical review of all deliverables — verifying alignment with specifications and scanning for vulnerabilities.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h3>Payout or Refund</h3>
+                        <p>If the audit passes, payment is released. If terms are violated, we guarantee a 100% full refund to the client — no questions asked.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Block 5: Call to Action & Payment -->
+        <section id="payment-section">
+            <h2>Initiate Secure Transaction</h2>
+            <div class="payment-card">
+                <div id="qrcode" class="qr-placeholder">
+                    <!-- QR Code will be rendered here -->
+                </div>
+                <div class="wallet-box">
+                    <span id="wallet-address">Address loading...</span>
+                    <button class="copy-btn" onclick="copyWallet()">COPY</button>
+                </div>
+                <p class="notice">"Transfer the specified amount via the Solana network. The transaction will activate automatically once confirmed on the blockchain."</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>GuardiaPay · Secured Transaction · Powered by Solana</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data Layer - Dynamic Parameter Parsing
+        function getQueryParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                amount_usd: params.get('amount_usd') || '49.00',
+                amount_sol: params.get('amount_sol') || '0.35',
+                task_description: params.get('task_description') || 'Automated data extraction and processing for distributed nodes.',
+                solution_description: params.get('solution_description') || 'We specialize in building low-latency rust-based microservices for real-time blockchain telemetry. Our team has completed 15+ similar escrow-protected integrations.',
+                escrow_wallet: params.get('escrow_wallet') || 'E588...placeholder'
+            };
+        }
+
+        function renderData() {
+            const data = getQueryParams();
+            
+            // Render text content
+            document.getElementById('amount-usd').textContent = `$${data.amount_usd}`;
+            document.getElementById('task-description').textContent = data.task_description;
+            document.getElementById('solution-description').textContent = data.solution_description;
+            document.getElementById('wallet-address').textContent = data.escrow_wallet;
+
+            // Generate Solana Pay QR Code
+            // Format: solana:<wallet>?amount=<amount>&label=Escrow%20Deposit
+            const solanaUrl = `solana:${data.escrow_wallet}?amount=${data.amount_sol}&label=Escrow%20Deposit&message=Secured%20Agreement`;
+            
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = ''; // Clear loading
+            new QRCode(qrContainer, {
+                text: solanaUrl,
+                width: 180,
+                height: 180,
+                colorDark : "#000000",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        }
+
+        function copyWallet() {
+            const address = document.getElementById('wallet-address').textContent;
+            navigator.clipboard.writeText(address);
+            const btn = document.querySelector('.copy-btn');
+            btn.textContent = 'COPIED!';
+            setTimeout(() => { btn.textContent = 'COPY'; }, 2000);
+        }
+
+        // Initialize on load
+        window.onload = renderData;
+    </script>
+</body>
+</html>
