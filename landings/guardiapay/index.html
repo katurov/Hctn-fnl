@@ -4,12 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Secure Escrow Transaction</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/static/style.css">
     <link rel="icon" href="https://media.base44.com/images/public/6a194df463d31dca6a1ad6b7/56511d091_logo.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        .system-log p, .expertise-text p {
+            margin-bottom: 1.2em;
+        }
+        .system-log p:last-child, .expertise-text p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -24,14 +32,18 @@
     <main class="container">
         <!-- Block 1: Hero Section -->
         <section class="hero">
-            <h1>What you need costs just <span id="amount-usd" class="amount">$--</span></h1>
+            <h1>What you need costs just <span id="amount-usd" class="amount">${{ amount_usd }}</span></h1>
         </section>
 
         <!-- Block 2: Context Contextualization -->
         <section>
             <h2>We see your task</h2>
             <div class="content-block">
-                <div id="task-description" class="system-log">Loading task details...</div>
+                <div id="task-description" class="system-log">
+                    {% for paragraph in task_description.split('\n') if paragraph.strip() %}
+                        <p>{{ paragraph.strip() }}</p>
+                    {% endfor %}
+                </div>
             </div>
         </section>
 
@@ -39,7 +51,11 @@
         <section>
             <h2>We have experience solving such tasks</h2>
             <div class="content-block">
-                <div id="solution-description" class="expertise-text">Loading expertise information...</div>
+                <div id="solution-description" class="expertise-text">
+                    {% for paragraph in solution_description.split('\n') if paragraph.strip() %}
+                        <p>{{ paragraph }}</p>
+                    {% endfor %}
+                </div>
             </div>
         </section>
 
@@ -98,11 +114,11 @@
         function getQueryParams() {
             const params = new URLSearchParams(window.location.search);
             return {
-                amount_usd: params.get('amount_usd') || '49.00',
-                amount_sol: params.get('amount_sol') || '0.35',
-                task_description: params.get('task_description') || 'Automated data extraction and processing for distributed nodes.',
-                solution_description: params.get('solution_description') || 'We specialize in building low-latency rust-based microservices for real-time blockchain telemetry. Our team has completed 15+ similar escrow-protected integrations.',
-                escrow_wallet: params.get('escrow_wallet') || 'E588...placeholder'
+                amount_usd: params.get('amount_usd') || {{ amount_usd | tojson }},
+                amount_sol: params.get('amount_sol') || {{ amount_sol | tojson }},
+                task_description: params.get('task_description') || {{ task_description | tojson }},
+                solution_description: params.get('solution_description') || {{ solution_description | tojson }},
+                escrow_wallet: params.get('escrow_wallet') || {{ escrow_wallet | tojson }}
             };
         }
 
@@ -111,8 +127,21 @@
             
             // Render text content
             document.getElementById('amount-usd').textContent = `$${data.amount_usd}`;
-            document.getElementById('task-description').textContent = data.task_description;
-            document.getElementById('solution-description').textContent = data.solution_description;
+            
+            // Render task with paragraphs
+            const taskDiv = document.getElementById('task-description');
+            taskDiv.innerHTML = data.task_description.split('\n')
+                .filter(p => p.trim() !== '')
+                .map(p => `<p>${p.trim()}</p>`)
+                .join('');
+            
+            // Render solution with paragraphs
+            const solutionDiv = document.getElementById('solution-description');
+            solutionDiv.innerHTML = data.solution_description.split('\n')
+                .filter(p => p.trim() !== '')
+                .map(p => `<p>${p.trim()}</p>`)
+                .join('');
+
             document.getElementById('wallet-address').textContent = data.escrow_wallet;
 
             // Generate Solana Pay QR Code
