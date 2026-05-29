@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secure Escrow Transaction</title>
+    <title>Resolvo</title>
     <link rel="stylesheet" href="/static/style.css">
     <link rel="icon" href="https://media.base44.com/images/public/6a194df463d31dca6a1ad6b7/56511d091_logo.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,14 +91,14 @@
         <section id="payment-section">
             <h2>Initiate Secure Transaction</h2>
             <div class="payment-card">
-                <div id="qrcode" class="qr-placeholder">
-                    <!-- QR Code will be rendered here -->
+                <div id="qrcode" class="qr-container">
+                    <img src="/{{ request.path_params.topic_id }}/qr" alt="Solana Pay QR Code" style="width: 180px; height: 180px;">
                 </div>
                 <div class="wallet-box">
-                    <span id="wallet-address">Address loading...</span>
+                    <span id="wallet-address">{{ escrow_wallet }}</span>
                     <button class="copy-btn" onclick="copyWallet()">COPY</button>
                 </div>
-                <p class="notice">"Transfer the specified amount via the Solana network. The transaction will activate automatically once confirmed on the blockchain."</p>
+                <p class="notice">"Transfer the specified amount via the Solana network (SOL). The transaction will activate automatically once confirmed on the blockchain. The amount is calculated in SOL according to the current exchange rate."</p>
             </div>
         </section>
     </main>
@@ -143,21 +143,6 @@
                 .join('');
 
             document.getElementById('wallet-address').textContent = data.escrow_wallet;
-
-            // Generate Solana Pay QR Code
-            // Format: solana:<wallet>?amount=<amount>&label=Escrow%20Deposit
-            const solanaUrl = `solana:${data.escrow_wallet}?amount=${data.amount_sol}&label=Escrow%20Deposit&message=Secured%20Agreement`;
-            
-            const qrContainer = document.getElementById('qrcode');
-            qrContainer.innerHTML = ''; // Clear loading
-            new QRCode(qrContainer, {
-                text: solanaUrl,
-                width: 180,
-                height: 180,
-                colorDark : "#000000",
-                colorLight : "#ffffff",
-                correctLevel : QRCode.CorrectLevel.H
-            });
         }
 
         function copyWallet() {

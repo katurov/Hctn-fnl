@@ -11,14 +11,14 @@ Determine:
 Use only data from the text. Do not add anything from outside.
 
 Response format:
-{
+{{
   "subject": "Short subject of the request (in English)",
   "task": "Detailed description of what the user wants to do (in English)",
   "class": "not a task | task | problem",
   "no-coding solution found": true,
   "coding solution": "internal | external | no solution",
   "original_language": "Detected language of the original text (e.g., Russian, English, French)"
-}
+}}
 
 CONTENT:
 {text}

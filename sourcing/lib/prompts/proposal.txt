@@ -1,13 +1,14 @@
-Based on the following task analysis:
+Based on the following task analysis JSON:
 {analysis_json}
 
-Formulate a solution in the language of the user who asked the question (Language: {original_lang}). 
-The solution should be formatted as a professional commercial proposal.
-Follow the structure:
-1. Acknowledge understanding of the task (based on the 'task' field).
-2. Propose a solution: describe how we can implement it. 
-3. Mention that if standard tools are insufficient, we are ready to develop a custom software solution (programming).
-4. Call to action.
+Generate a concise, direct commercial proposal for a chat conversation. Write the proposal in the same language as the task described in the JSON.
 
-Tone: professional, friendly, expert.
-Language of the proposal MUST be: {original_lang}
+Strict Guidelines:
+1. NO PLACEHOLDERS & NO GREETINGS: Do not include placeholders like [Company Name], [Client Name], [Your Name], or generic openings like "Dear Client". Start the message directly with the text.
+2. STRUCTURE:
+   - Task Acknowledgement: Clearly state that we have analyzed the requirements and understand the task based on the 'task' field.
+   - Solution Proposal: Describe how we will solve the problem and help them. Focus on the execution using active language ("we will do...", "we will help...").
+   - Closing & Escrow CTA: Conclude by stating that the detailed proposal, payment methods, and the completion-based payment guarantee are provided further down (or via the link), and we are ready to start as soon as they confirm participation via escrow.
+3. TONE: Enthusiastic yet neutral, expert, and highly professional. Convey the confidence: "We do this, we know exactly how to do it, and we are ready to deliver."
+4. Language of the proposal MUST be: {original_lang}
+5. NO FOOTER: Do not include any formal signatures, sign-offs ("Best regards"), or company contact blocks. End the message immediately after the Closing CTA.

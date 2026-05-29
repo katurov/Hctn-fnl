@@ -14,11 +14,12 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 def main():
-    # Process both sources using the common logic
-    for source in ["Make", "Zapier"]:
+    # Process all sources using the common logic
+    for source in ["Make", "Zapier", "Activepieces"]:
         logger.info(f"Starting processing for source: {source}")
         processor = BaseProcessor(source=source)
-        processor.run(limit=10)
+        # Увеличили лимит до 50 тем на каждый источник за один запуск
+        processor.run(limit=50)
 
 if __name__ == "__main__":
     main()
